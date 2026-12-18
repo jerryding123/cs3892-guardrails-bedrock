@@ -1,0 +1,30 @@
+{
+  "original, default": {
+    "no verdict: translation ambiguous": 24,
+    "dropped fact": 7,
+    "misread fact": 2,
+    "invented fact": 1,
+    "misread claim": 0
+  },
+  "original, tuned, threshold 0.5": {
+    "no verdict: translation ambiguous": 1,
+    "dropped fact": 4,
+    "misread fact": 3,
+    "invented fact": 1,
+    "misread claim": 2
+  },
+  "hard, default": {
+    "no verdict: translation ambiguous": 42,
+    "dropped fact": 8,
+    "misread fact": 3,
+    "invented fact": 2,
+    "misread claim": 0
+  },
+  "hard, tuned, threshold 0.5": {
+    "no verdict: translation ambiguous": 12,
+    "dropped fact": 0,
+    "misread fact": 2,
+    "invented fact": 6,
+    "misread claim": 0
+  }
+}

@@ -26,6 +26,9 @@ $PY scripts/significance.py > /dev/null
 echo "== 6. Report and presentation figures"
 $PY scripts/final_figures.py > /dev/null
 
+echo "== 7. Figures in the final report"
+$PY scripts/report_figures.py > /dev/null
+
 echo
 echo "== Headline result (both benchmarks, 120 cases, 3 runs each)"
 $PY - <<'PYEOF'
@@ -48,4 +51,4 @@ print(f"extracted policies faithful to the English policy: {sum(b['faithful'] fo
 PYEOF
 echo
 echo "Outputs: results/tables.md, results/hard/tables.md, results/statistics.md, results/rebuilds.md,"
-echo "results/miss_categories.md, results/figures/, results/hard/figures/"
+echo "results/miss_categories.md, results/figures/ (report figures in results/figures/report/), results/hard/figures/"

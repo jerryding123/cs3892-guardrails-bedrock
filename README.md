@@ -48,7 +48,7 @@ tuned Bedrock minus judge: accuracy -1.7 pts [95% CI -7.8, +4.4], McNemar p = 1
 extracted policies faithful to the English policy: 12 of 12; deliberately broken control wrong on 2 inputs
 ```
 
-`git status` should then show no changes to any table, CSV or JSON: the script regenerates `results/tables.md`, `results/hard/tables.md`, `results/statistics.md`, `results/rebuilds.md`, `results/miss_categories.md` and the figures in `results/figures/` and `results/hard/figures/` from the saved outputs. (Regenerated PNG files can differ byte for byte with the installed fonts.)
+`git status` should then show no changes to any table, CSV or JSON: the script regenerates `results/tables.md`, `results/hard/tables.md`, `results/statistics.md`, `results/rebuilds.md`, `results/miss_categories.md` and the figures in `results/figures/` (including the final report's figures in `results/figures/report/`) and `results/hard/figures/` from the saved outputs. (Regenerated PNG and PDF figure files can differ byte for byte with the Python version and installed fonts; they render the same.)
 
 The steps the script runs, one by one:
 
@@ -60,7 +60,8 @@ SET=hard python scripts/evaluate.py     # the same under results/hard/
 python scripts/compare_rebuilds.py      # every extracted policy vs the English policy on every input
 python scripts/categorize_misses.py     # an error category for every Bedrock miss
 python scripts/significance.py          # success criterion, confidence intervals, paired tests, validity checks
-python scripts/final_figures.py         # figures used in the report and slides
+python scripts/final_figures.py         # figures used in the slides
+python scripts/report_figures.py        # figures in the final report, results/figures/report/
 ```
 
 ## Re-running the experiments on Bedrock (optional, needs AWS)
@@ -105,7 +106,8 @@ scripts/evaluate.py             tables, confusion matrices, figures (offline)
 scripts/compare_rebuilds.py     exhaustive check of every extracted policy against the English policy (offline)
 scripts/categorize_misses.py    error category for every Bedrock miss (offline)
 scripts/significance.py         success criterion, bootstrap intervals, McNemar tests, validity checks (offline)
-scripts/final_figures.py        report and slide figures (offline)
+scripts/final_figures.py        slide figures (offline)
+scripts/report_figures.py       final report figures and miss counts (offline)
 scripts/reproduce_offline.sh    runs all offline steps and prints the headline result
 scripts/redact.py               replaces the AWS account number in saved outputs before committing
 results/                        original benchmark: tables.md, summary.json, case_level.csv, statistics.md,
