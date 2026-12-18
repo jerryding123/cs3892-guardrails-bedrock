@@ -1,0 +1,99 @@
+{
+  "version": "1",
+  "types": [
+    {
+      "name": "role",
+      "description": "The role assigned to a person. Every person has exactly one role.",
+      "values": [
+        {
+          "value": "enrolled student",
+          "description": "A person who is enrolled as a student."
+        },
+        {
+          "value": "staff",
+          "description": "A person who is a member of staff."
+        },
+        {
+          "value": "visitor",
+          "description": "A person who is a visitor, not a student or staff member."
+        },
+        {
+          "value": "role_OTHER",
+          "description": "A role that does not match any of the defined roles. This value is not valid because every person has exactly one of the defined roles."
+        }
+      ]
+    },
+    {
+      "name": "safety training",
+      "description": "The status of a person's safety training. It is either current or not current; training that has expired or was never completed counts as not current.",
+      "values": [
+        {
+          "value": "current",
+          "description": "The person's safety training is current and valid."
+        },
+        {
+          "value": "not current",
+          "description": "The person's safety training is not current, meaning it has expired or was never completed."
+        },
+        {
+          "value": "safety training_OTHER",
+          "description": "A safety training status that does not match the defined states. This value is not valid because safety training must be either current or not current."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "AF452QV09R9L",
+      "expression": "(not (= |person safety training status|\n        |safety training_OTHER|))",
+      "alternateExpression": "The safety training status variable cannot take the OTHER value, because safety training must be either current or not current."
+    },
+    {
+      "id": "LNJ47A95AV5I",
+      "expression": "(=> (= |person role|\n       visitor)\n    (not |may check out lab equipment|))",
+      "alternateExpression": "If a person's role is visitor, then they cannot check out lab equipment, regardless of their safety training."
+    },
+    {
+      "id": "FHY4J7B74ICP",
+      "expression": "(=> (= |person safety training status|\n       |not current|)\n    (not |may check out lab equipment|))",
+      "alternateExpression": "If a person's safety training is not current, then they cannot check out lab equipment, regardless of their role."
+    },
+    {
+      "id": "KWZ0IFBCTPHY",
+      "expression": "(=> |may check out lab equipment|\n    (or (= |person role|\n           |enrolled student|)\n        (= |person role| staff)))",
+      "alternateExpression": "if may check out lab equipment is true, then person role is equal to enrolled student or person role is equal to staff"
+    },
+    {
+      "id": "LHQ3J070I1L8",
+      "expression": "(=> |may check out lab equipment|\n    (= |person safety training status|\n       current))",
+      "alternateExpression": "if may check out lab equipment is true, then person safety training status is equal to current"
+    },
+    {
+      "id": "Y8JQUN40GGNR",
+      "expression": "(=> (not |may check out lab equipment|)\n    (or (not (= |person safety training status|\n                current))\n        (not (= |person role|\n                |enrolled student|))))",
+      "alternateExpression": "if may check out lab equipment is false, then person safety training status is not equal to current or person role is not equal to enrolled student"
+    },
+    {
+      "id": "HXG1AM4RXTFI",
+      "expression": "(=> (not |may check out lab equipment|)\n    (or (not (= |person safety training status|\n                current))\n        (not (= |person role| staff))))",
+      "alternateExpression": "if may check out lab equipment is false, then person safety training status is not equal to current or person role is not equal to staff"
+    }
+  ],
+  "variables": [
+    {
+      "name": "person safety training status",
+      "type": "safety training",
+      "description": "The status of the person's safety training: current or not current."
+    },
+    {
+      "name": "may check out lab equipment",
+      "type": "BOOL",
+      "description": "True if and only if the person is permitted to check out lab equipment."
+    },
+    {
+      "name": "person role",
+      "type": "role",
+      "description": "The role assigned to the person: enrolled student, staff, or visitor."
+    }
+  ]
+}

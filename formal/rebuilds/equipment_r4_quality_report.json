@@ -1,0 +1,30 @@
+{
+  "qualityReport": {
+    "typeCount": 2,
+    "variableCount": 3,
+    "ruleCount": 8,
+    "unusedTypes": [],
+    "unusedTypeValues": [],
+    "unusedVariables": [],
+    "conflictingRules": [],
+    "disjointRuleSets": [
+      {
+        "variables": [
+          "personRole",
+          "isCheckoutAllowed",
+          "personSafetyTraining"
+        ],
+        "rules": [
+          "AWQRSE7M10CC",
+          "YJH15J565AV7",
+          "GPJF3LGYUQQN",
+          "OCOBNCF1CFGD",
+          "IVT5A9ILEQP6",
+          "PI5E6G4T3EIT",
+          "DPNUBSLL1EKU",
+          "RN9Y493V8B3U"
+        ]
+      }
+    ]
+  }
+}

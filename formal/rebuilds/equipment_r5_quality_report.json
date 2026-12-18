@@ -1,0 +1,34 @@
+{
+  "qualityReport": {
+    "typeCount": 2,
+    "variableCount": 3,
+    "ruleCount": 7,
+    "unusedTypes": [],
+    "unusedTypeValues": [
+      {
+        "typeName": "role",
+        "valueName": "role_OTHER"
+      }
+    ],
+    "unusedVariables": [],
+    "conflictingRules": [],
+    "disjointRuleSets": [
+      {
+        "variables": [
+          "person safety training status",
+          "may check out lab equipment",
+          "person role"
+        ],
+        "rules": [
+          "AF452QV09R9L",
+          "FHY4J7B74ICP",
+          "LHQ3J070I1L8",
+          "Y8JQUN40GGNR",
+          "HXG1AM4RXTFI",
+          "LNJ47A95AV5I",
+          "KWZ0IFBCTPHY"
+        ]
+      }
+    ]
+  }
+}

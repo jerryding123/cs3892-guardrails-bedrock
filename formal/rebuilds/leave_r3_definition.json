@@ -1,0 +1,72 @@
+{
+  "version": "1",
+  "types": [
+    {
+      "name": "employmentType",
+      "description": "The employment classification of the employee, indicating the nature and hours of their engagement.",
+      "values": [
+        {
+          "value": "full_time",
+          "description": "The employee works on a full-time basis."
+        },
+        {
+          "value": "part_time",
+          "description": "The employee works on a part-time basis."
+        },
+        {
+          "value": "employmentType_OTHER",
+          "description": "Any other employment classification not explicitly modeled."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "ZIWTYV6RPFIB",
+      "expression": "(>= monthsOfService 0)",
+      "alternateExpression": "Months of service cannot be negative."
+    },
+    {
+      "id": "ZUJHEPGCAM7O",
+      "expression": "(=> (= employmentClassification\n       part_time)\n    (not isEligibleForLeave))",
+      "alternateExpression": "If an employee is part-time, then the employee is not eligible for leave, regardless of months of service."
+    },
+    {
+      "id": "QITJKGLBVCG0",
+      "expression": "(=> (< monthsOfService 12)\n    (not isEligibleForLeave))",
+      "alternateExpression": "If an employee has completed fewer than 12 months of service, then the employee is not eligible for leave, regardless of full-time or part-time status."
+    },
+    {
+      "id": "VT8UW1RBF1TA",
+      "expression": "(=> isEligibleForLeave\n    (= employmentClassification\n       full_time))",
+      "alternateExpression": "if isEligibleForLeave is true, then employmentClassification is equal to full_time"
+    },
+    {
+      "id": "JGDXLY6O94DI",
+      "expression": "(=> isEligibleForLeave\n    (>= monthsOfService 12))",
+      "alternateExpression": "if isEligibleForLeave is true, then monthsOfService is at least 12"
+    },
+    {
+      "id": "U9AAXCNWP6GJ",
+      "expression": "(=> (not isEligibleForLeave)\n    (or (not (= employmentClassification\n                full_time))\n        (not (>= monthsOfService 12))))",
+      "alternateExpression": "if isEligibleForLeave is false, then employmentClassification is not equal to full_time or monthsOfService is less than 12"
+    }
+  ],
+  "variables": [
+    {
+      "name": "monthsOfService",
+      "type": "INT",
+      "description": "The number of whole calendar months the employee has completed since their hire date. Partial months do not count. This value cannot be negative."
+    },
+    {
+      "name": "employmentClassification",
+      "type": "employmentType",
+      "description": "The employment classification of the employee, such as full-time or part-time."
+    },
+    {
+      "name": "isEligibleForLeave",
+      "type": "BOOL",
+      "description": "Whether the employee is eligible for paid leave. True if and only if the employee is full-time and has completed at least 12 months of service."
+    }
+  ]
+}

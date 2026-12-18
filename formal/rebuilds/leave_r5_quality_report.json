@@ -1,0 +1,33 @@
+{
+  "qualityReport": {
+    "typeCount": 1,
+    "variableCount": 3,
+    "ruleCount": 6,
+    "unusedTypes": [],
+    "unusedTypeValues": [
+      {
+        "typeName": "EmploymentTypeEnum",
+        "valueName": "EmploymentTypeEnum_OTHER"
+      }
+    ],
+    "unusedVariables": [],
+    "conflictingRules": [],
+    "disjointRuleSets": [
+      {
+        "variables": [
+          "monthsOfService",
+          "isEligibleForLeave",
+          "employmentType"
+        ],
+        "rules": [
+          "N9LYS116RDBQ",
+          "MYX1KAMAULFV",
+          "Q8SNLFH58FUU",
+          "NSXZOGVX9P3Y",
+          "QG3H7SIXBLSR",
+          "BIL8G0M1K03V"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "leave_r1": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/g02c7auw67go"
+  },
+  "leave_r2": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/ejx5iijfflyz"
+  },
+  "leave_r3": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/ef061gdayvyw"
+  },
+  "leave_r4": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/5fhk36ehqsal"
+  },
+  "leave_r5": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/o7nlhx05r5yb"
+  },
+  "equipment_r1": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/c7xfeoxgyjuf"
+  },
+  "equipment_r2": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/7kjh6ekikdlv"
+  },
+  "equipment_r3": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/a71o5q1oqpu6"
+  },
+  "equipment_r4": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/1yzxj9h584c2"
+  },
+  "equipment_r5": {
+    "status": "COMPLETED",
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/c4j9rvaw9bbg"
+  }
+}

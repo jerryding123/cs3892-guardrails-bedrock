@@ -1,0 +1,269 @@
+[
+  {
+    "build": "leave",
+    "domain": "leave",
+    "variables": [
+      "employmentStatusValue",
+      "monthsOfService",
+      "isEligibleForLeave"
+    ],
+    "rule_count": 7,
+    "inputs_checked": 82,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "leave_r1",
+    "domain": "leave",
+    "variables": [
+      "monthsOfService",
+      "employmentType",
+      "isEligibleForLeave"
+    ],
+    "rule_count": 6,
+    "inputs_checked": 82,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "leave_r2",
+    "domain": "leave",
+    "variables": [
+      "monthsOfService",
+      "employmentType",
+      "isEligibleForLeave"
+    ],
+    "rule_count": 6,
+    "inputs_checked": 82,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "leave_r3",
+    "domain": "leave",
+    "variables": [
+      "monthsOfService",
+      "employmentClassification",
+      "isEligibleForLeave"
+    ],
+    "rule_count": 6,
+    "inputs_checked": 82,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "leave_r4",
+    "domain": "leave",
+    "variables": [
+      "employeeEmploymentType",
+      "monthsOfService",
+      "isEligibleForLeave"
+    ],
+    "rule_count": 7,
+    "inputs_checked": 82,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "leave_r5",
+    "domain": "leave",
+    "variables": [
+      "monthsOfService",
+      "isEligibleForLeave",
+      "employmentType"
+    ],
+    "rule_count": 6,
+    "inputs_checked": 82,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "equipment",
+    "domain": "equipment",
+    "variables": [
+      "personRole",
+      "personSafetyTraining",
+      "isCheckoutAllowed"
+    ],
+    "rule_count": 8,
+    "inputs_checked": 6,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "equipment_r1",
+    "domain": "equipment",
+    "variables": [
+      "personSafetyTraining",
+      "personRole",
+      "may check out lab equipment"
+    ],
+    "rule_count": 7,
+    "inputs_checked": 6,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "equipment_r2",
+    "domain": "equipment",
+    "variables": [
+      "person role",
+      "person safety training",
+      "may check out lab equipment"
+    ],
+    "rule_count": 8,
+    "inputs_checked": 6,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "equipment_r3",
+    "domain": "equipment",
+    "variables": [
+      "personRole",
+      "safetyTraining",
+      "may check out lab equipment"
+    ],
+    "rule_count": 8,
+    "inputs_checked": 6,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "equipment_r4",
+    "domain": "equipment",
+    "variables": [
+      "personRole",
+      "personSafetyTraining",
+      "isCheckoutAllowed"
+    ],
+    "rule_count": 8,
+    "inputs_checked": 6,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "equipment_r5",
+    "domain": "equipment",
+    "variables": [
+      "person safety training status",
+      "may check out lab equipment",
+      "person role"
+    ],
+    "rule_count": 7,
+    "inputs_checked": 6,
+    "wrong": [],
+    "undetermined": [],
+    "faithful": true,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  },
+  {
+    "build": "equipment_no_training",
+    "domain": "equipment",
+    "variables": [
+      "personRole",
+      "mayCheckOutLabEquipment"
+    ],
+    "rule_count": 5,
+    "inputs_checked": 6,
+    "wrong": [
+      {
+        "facts": {
+          "role": "student",
+          "training_current": false
+        },
+        "gold": false,
+        "allowed": [
+          true
+        ]
+      },
+      {
+        "facts": {
+          "role": "staff",
+          "training_current": false
+        },
+        "gold": false,
+        "allowed": [
+          true
+        ]
+      }
+    ],
+    "undetermined": [],
+    "faithful": false,
+    "quality": {
+      "conflicting_rules": 0,
+      "unused_variables": 0,
+      "disjoint_rule_sets": 1
+    }
+  }
+]

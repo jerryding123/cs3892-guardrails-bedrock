@@ -1,0 +1,29 @@
+{
+  "qualityReport": {
+    "typeCount": 1,
+    "variableCount": 3,
+    "ruleCount": 7,
+    "unusedTypes": [],
+    "unusedTypeValues": [],
+    "unusedVariables": [],
+    "conflictingRules": [],
+    "disjointRuleSets": [
+      {
+        "variables": [
+          "employeeEmploymentType",
+          "isEligibleForLeave",
+          "monthsOfService"
+        ],
+        "rules": [
+          "XDE3SA1X9QRY",
+          "TOXY31ILDDEM",
+          "WUSNE8G5URUV",
+          "ZLRJTVWK4H2K",
+          "JG29FJHRUTSA",
+          "WOCM95KK3XBU",
+          "G1YG9FEPONK1"
+        ]
+      }
+    ]
+  }
+}
