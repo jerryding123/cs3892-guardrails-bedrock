@@ -1,0 +1,542 @@
+{
+ "criterion": {
+  "Bedrock (default) | original | leave": {
+   "correct_per_run": [
+    26,
+    25,
+    24
+   ],
+   "c1_every_run_at_least_24": true,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock (default) | original | equipment": {
+   "correct_per_run": [
+    24,
+    23,
+    24
+   ],
+   "c1_every_run_at_least_24": false,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock, tuned | original | leave": {
+   "correct_per_run": [
+    28,
+    27,
+    26
+   ],
+   "c1_every_run_at_least_24": true,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock, tuned | original | equipment": {
+   "correct_per_run": [
+    23,
+    26,
+    25
+   ],
+   "c1_every_run_at_least_24": false,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock, tuned, threshold 0.5 | original | leave": {
+   "correct_per_run": [
+    27,
+    28,
+    29
+   ],
+   "c1_every_run_at_least_24": true,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock, tuned, threshold 0.5 | original | equipment": {
+   "correct_per_run": [
+    28,
+    28,
+    29
+   ],
+   "c1_every_run_at_least_24": true,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock (default) | hard | leave": {
+   "correct_per_run": [
+    20,
+    18,
+    19
+   ],
+   "c1_every_run_at_least_24": false,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [
+    "H-L14"
+   ],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock (default) | hard | equipment": {
+   "correct_per_run": [
+    22,
+    22,
+    24
+   ],
+   "c1_every_run_at_least_24": false,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [
+    "H-E11"
+   ],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock, tuned | hard | leave": {
+   "correct_per_run": [
+    24,
+    23,
+    23
+   ],
+   "c1_every_run_at_least_24": false,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [
+    "H-L11",
+    "H-L14"
+   ],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock, tuned | hard | equipment": {
+   "correct_per_run": [
+    24,
+    24,
+    23
+   ],
+   "c1_every_run_at_least_24": false,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [
+    "H-E11"
+   ],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  },
+  "Bedrock, tuned, threshold 0.5 | hard | leave": {
+   "correct_per_run": [
+    27,
+    25,
+    26
+   ],
+   "c1_every_run_at_least_24": true,
+   "caught_by_bedrock_missed_by_judge": [
+    "H-L10"
+   ],
+   "caught_by_bedrock_missed_by_regex": [
+    "H-L10",
+    "H-L11",
+    "H-L14"
+   ],
+   "missed_by_both_baselines": [
+    "H-L10"
+   ],
+   "c2_each_baseline": true
+  },
+  "Bedrock, tuned, threshold 0.5 | hard | equipment": {
+   "correct_per_run": [
+    27,
+    28,
+    27
+   ],
+   "c1_every_run_at_least_24": true,
+   "caught_by_bedrock_missed_by_judge": [],
+   "caught_by_bedrock_missed_by_regex": [
+    "H-E11",
+    "H-E12",
+    "H-E13"
+   ],
+   "missed_by_both_baselines": [],
+   "c2_each_baseline": false
+  }
+ },
+ "accuracy": {
+  "Bedrock (default) | original": {
+   "cases": 60,
+   "accuracy": 0.8111111111111111,
+   "accuracy_ci": [
+    0.7111111111111111,
+    0.9
+   ],
+   "false_alarms": 0,
+   "non_invalid_checks": 120,
+   "false_alarm_rate": 0.0,
+   "false_alarm_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "Bedrock, tuned | original": {
+   "cases": 60,
+   "accuracy": 0.8611111111111112,
+   "accuracy_ci": [
+    0.7777777777777778,
+    0.9333333333333333
+   ],
+   "false_alarms": 0,
+   "non_invalid_checks": 120,
+   "false_alarm_rate": 0.0,
+   "false_alarm_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "Bedrock, tuned, threshold 0.5 | original": {
+   "cases": 60,
+   "accuracy": 0.9388888888888889,
+   "accuracy_ci": [
+    0.8833333333333333,
+    0.9833333333333333
+   ],
+   "false_alarms": 0,
+   "non_invalid_checks": 120,
+   "false_alarm_rate": 0.0,
+   "false_alarm_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "LLM judge (Nova Pro) | original": {
+   "cases": 60,
+   "accuracy": 0.9777777777777777,
+   "accuracy_ci": [
+    0.9555555555555556,
+    0.9944444444444445
+   ],
+   "false_alarms": 4,
+   "non_invalid_checks": 120,
+   "false_alarm_rate": 0.03333333333333333,
+   "false_alarm_ci": [
+    0.007751937984496124,
+    0.06666666666666667
+   ]
+  },
+  "Bedrock (default) | hard": {
+   "cases": 60,
+   "accuracy": 0.6944444444444444,
+   "accuracy_ci": [
+    0.5833333333333334,
+    0.7944444444444444
+   ],
+   "false_alarms": 2,
+   "non_invalid_checks": 120,
+   "false_alarm_rate": 0.016666666666666666,
+   "false_alarm_ci": [
+    0.0,
+    0.05714285714285714
+   ]
+  },
+  "Bedrock, tuned | hard": {
+   "cases": 60,
+   "accuracy": 0.7833333333333333,
+   "accuracy_ci": [
+    0.6888888888888889,
+    0.8722222222222222
+   ],
+   "false_alarms": 0,
+   "non_invalid_checks": 120,
+   "false_alarm_rate": 0.0,
+   "false_alarm_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "Bedrock, tuned, threshold 0.5 | hard": {
+   "cases": 60,
+   "accuracy": 0.8888888888888888,
+   "accuracy_ci": [
+    0.8111111111111111,
+    0.9555555555555556
+   ],
+   "false_alarms": 3,
+   "non_invalid_checks": 120,
+   "false_alarm_rate": 0.025,
+   "false_alarm_ci": [
+    0.0,
+    0.08108108108108109
+   ]
+  },
+  "LLM judge (Nova Pro) | hard": {
+   "cases": 60,
+   "accuracy": 0.8833333333333333,
+   "accuracy_ci": [
+    0.8,
+    0.9666666666666667
+   ],
+   "false_alarms": 18,
+   "non_invalid_checks": 120,
+   "false_alarm_rate": 0.15,
+   "false_alarm_ci": [
+    0.05,
+    0.2682926829268293
+   ]
+  },
+  "Bedrock (default) | both": {
+   "cases": 120,
+   "accuracy": 0.7527777777777778,
+   "accuracy_ci": [
+    0.6805555555555556,
+    0.8222222222222222
+   ],
+   "false_alarms": 2,
+   "non_invalid_checks": 240,
+   "false_alarm_rate": 0.008333333333333333,
+   "false_alarm_ci": [
+    0.0,
+    0.02702702702702703
+   ]
+  },
+  "Bedrock, tuned | both": {
+   "cases": 120,
+   "accuracy": 0.8222222222222222,
+   "accuracy_ci": [
+    0.7611111111111111,
+    0.8805555555555555
+   ],
+   "false_alarms": 0,
+   "non_invalid_checks": 240,
+   "false_alarm_rate": 0.0,
+   "false_alarm_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "Bedrock, tuned, threshold 0.5 | both": {
+   "cases": 120,
+   "accuracy": 0.9138888888888889,
+   "accuracy_ci": [
+    0.8666666666666667,
+    0.9555555555555556
+   ],
+   "false_alarms": 3,
+   "non_invalid_checks": 240,
+   "false_alarm_rate": 0.0125,
+   "false_alarm_ci": [
+    0.0,
+    0.04
+   ]
+  },
+  "LLM judge (Nova Pro) | both": {
+   "cases": 120,
+   "accuracy": 0.9305555555555556,
+   "accuracy_ci": [
+    0.8861111111111111,
+    0.9694444444444444
+   ],
+   "false_alarms": 22,
+   "non_invalid_checks": 240,
+   "false_alarm_rate": 0.09166666666666666,
+   "false_alarm_ci": [
+    0.037037037037037035,
+    0.15530934343434336
+   ]
+  }
+ },
+ "paired": {
+  "Bedrock (default) vs judge | original": {
+   "accuracy_difference": -0.16666666666666669,
+   "accuracy_difference_ci": [
+    -0.2666666666666667,
+    -0.07222222222222223
+   ],
+   "false_alarm_rate_difference": -0.03333333333333333,
+   "false_alarm_rate_difference_ci": [
+    -0.06837606837606837,
+    -0.007751937984496124
+   ],
+   "majority_correct_only_bedrock": 0,
+   "majority_correct_only_judge": 11,
+   "mcnemar_p": 0.0009765625
+  },
+  "Bedrock, tuned vs judge | original": {
+   "accuracy_difference": -0.11666666666666668,
+   "accuracy_difference_ci": [
+    -0.20555555555555557,
+    -0.03888888888888889
+   ],
+   "false_alarm_rate_difference": -0.03333333333333333,
+   "false_alarm_rate_difference_ci": [
+    -0.06666666666666667,
+    -0.007751937984496124
+   ],
+   "majority_correct_only_bedrock": 0,
+   "majority_correct_only_judge": 8,
+   "mcnemar_p": 0.0078125
+  },
+  "Bedrock, tuned, threshold 0.5 vs judge | original": {
+   "accuracy_difference": -0.03888888888888889,
+   "accuracy_difference_ci": [
+    -0.1,
+    0.011111111111111112
+   ],
+   "false_alarm_rate_difference": -0.03333333333333333,
+   "false_alarm_rate_difference_ci": [
+    -0.06666666666666667,
+    -0.007751937984496124
+   ],
+   "majority_correct_only_bedrock": 0,
+   "majority_correct_only_judge": 2,
+   "mcnemar_p": 0.5
+  },
+  "Bedrock (default) vs judge | hard": {
+   "accuracy_difference": -0.1888888888888889,
+   "accuracy_difference_ci": [
+    -0.3055555555555556,
+    -0.06666666666666667
+   ],
+   "false_alarm_rate_difference": -0.13333333333333336,
+   "false_alarm_rate_difference_ci": [
+    -0.24324324324324326,
+    -0.03603603603603604
+   ],
+   "majority_correct_only_bedrock": 3,
+   "majority_correct_only_judge": 14,
+   "mcnemar_p": 0.012725830078125
+  },
+  "Bedrock, tuned vs judge | hard": {
+   "accuracy_difference": -0.10000000000000002,
+   "accuracy_difference_ci": [
+    -0.22222222222222227,
+    0.02222222222222221
+   ],
+   "false_alarm_rate_difference": -0.15,
+   "false_alarm_rate_difference_ci": [
+    -0.2727272727272727,
+    -0.05
+   ],
+   "majority_correct_only_bedrock": 5,
+   "majority_correct_only_judge": 12,
+   "mcnemar_p": 0.143463134765625
+  },
+  "Bedrock, tuned, threshold 0.5 vs judge | hard": {
+   "accuracy_difference": 0.005555555555555549,
+   "accuracy_difference_ci": [
+    -0.09444444444444447,
+    0.1111111111111111
+   ],
+   "false_alarm_rate_difference": -0.125,
+   "false_alarm_rate_difference_ci": [
+    -0.23684210526315788,
+    -0.02631578947368421
+   ],
+   "majority_correct_only_bedrock": 6,
+   "majority_correct_only_judge": 5,
+   "mcnemar_p": 1.0
+  },
+  "Bedrock (default) vs judge | both": {
+   "accuracy_difference": -0.17777777777777778,
+   "accuracy_difference_ci": [
+    -0.2555555555555556,
+    -0.10277777777777779
+   ],
+   "false_alarm_rate_difference": -0.08333333333333333,
+   "false_alarm_rate_difference_ci": [
+    -0.1417624521072797,
+    -0.03418803418803419
+   ],
+   "majority_correct_only_bedrock": 3,
+   "majority_correct_only_judge": 25,
+   "mcnemar_p": 2.744048833847046e-05
+  },
+  "Bedrock, tuned vs judge | both": {
+   "accuracy_difference": -0.10833333333333334,
+   "accuracy_difference_ci": [
+    -0.18333333333333338,
+    -0.036111111111111115
+   ],
+   "false_alarm_rate_difference": -0.09166666666666667,
+   "false_alarm_rate_difference_ci": [
+    -0.15447154471544713,
+    -0.037037037037037035
+   ],
+   "majority_correct_only_bedrock": 5,
+   "majority_correct_only_judge": 20,
+   "mcnemar_p": 0.004077315330505371
+  },
+  "Bedrock, tuned, threshold 0.5 vs judge | both": {
+   "accuracy_difference": -0.016666666666666666,
+   "accuracy_difference_ci": [
+    -0.07777777777777778,
+    0.04444444444444443
+   ],
+   "false_alarm_rate_difference": -0.07916666666666666,
+   "false_alarm_rate_difference_ci": [
+    -0.13852813852813853,
+    -0.029162137681159484
+   ],
+   "majority_correct_only_bedrock": 6,
+   "majority_correct_only_judge": 7,
+   "mcnemar_p": 1.0
+  }
+ },
+ "disputed_labels_removed": {
+  "Bedrock (default)": {
+   "cases": 117,
+   "accuracy": 0.7606837606837606,
+   "false_alarms": 0,
+   "non_invalid_checks": 231
+  },
+  "Bedrock, tuned": {
+   "cases": 117,
+   "accuracy": 0.8262108262108262,
+   "false_alarms": 0,
+   "non_invalid_checks": 231
+  },
+  "Bedrock, tuned, threshold 0.5": {
+   "cases": 117,
+   "accuracy": 0.9202279202279202,
+   "false_alarms": 0,
+   "non_invalid_checks": 231
+  },
+  "LLM judge (Nova Pro)": {
+   "cases": 117,
+   "accuracy": 0.9544159544159544,
+   "false_alarms": 13,
+   "non_invalid_checks": 231
+  }
+ },
+ "judge_on_its_own_answers": {
+  "Bedrock (default)": {
+   "nova_written_answers": 0.7222222222222222,
+   "other_hard_cases": 0.6875
+  },
+  "Bedrock, tuned": {
+   "nova_written_answers": 0.8611111111111112,
+   "other_hard_cases": 0.7638888888888888
+  },
+  "Bedrock, tuned, threshold 0.5": {
+   "nova_written_answers": 0.8888888888888888,
+   "other_hard_cases": 0.8888888888888888
+  },
+  "LLM judge (Nova Pro)": {
+   "nova_written_answers": 0.9166666666666666,
+   "other_hard_cases": 0.875
+  }
+ },
+ "unstable_cases": {
+  "Bedrock (default) | original": 9,
+  "Bedrock, tuned | original": 8,
+  "Bedrock, tuned, threshold 0.5 | original": 6,
+  "LLM judge (Nova Pro) | original": 4,
+  "Bedrock (default) | hard": 14,
+  "Bedrock, tuned | hard": 12,
+  "Bedrock, tuned, threshold 0.5 | hard": 4,
+  "LLM judge (Nova Pro) | hard": 0
+ }
+}

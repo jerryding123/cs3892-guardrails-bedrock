@@ -7,3 +7,5 @@ __pycache__/
 formal/state.json
 # build log contains the account number
 results/build_equipment.log
+# run logs (progress output of the AWS scripts; not needed to reproduce anything)
+results/**/*.log

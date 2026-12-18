@@ -1,91 +1,131 @@
 # Bedrock checks of AI policy answers
 
-CS 3892/5892 Topic 3: Guardrails and automated reasoning.
+CS 3892/5892 (Formal Methods: Safe and Trustworthy AI), Topic 3: Guardrails and automated reasoning. Jerry Ding.
 
-This project tests whether Amazon Bedrock Automated Reasoning checks can identify AI answers that contradict a written policy. We compare Bedrock with a keyword/regex guardrail and an LLM-as-judge baseline on PolicyQA-2D, a 60-case benchmark over two fictional policies. All policies and cases are fictional; they are not real HR or institutional rules.
+This project tests whether **Amazon Bedrock Automated Reasoning checks** can catch AI answers that contradict a written policy. Bedrock is compared with a keyword/regex guardrail and an LLM-as-judge baseline (Amazon Nova Pro) on 120 question-answer cases over two fictional policies.
 
-* **Formal methods half:** Bedrock extracts a formal policy (SMT-LIB rules) from each English policy. At check time an SMT solver decides whether the answer's claim follows from the policy and the user's stated facts (VALID), contradicts them (INVALID), or is undetermined (SATISFIABLE, our NO_DECISION).
-* **AI half:** FM4AI, because the solver checks AI answers; AI4FM, because Bedrock uses language models to translate the English policy, the question and the answer into logic. That translation is where we expected failures, and where we observe them.
+* **Formal-methods half (FM4AI):** Bedrock extracts a formal policy (SMT-LIB rules) from each English policy. At check time an SMT solver decides whether the answer's claim follows from the policy and the user's stated facts (VALID), contradicts them (INVALID), or is undetermined (SATISFIABLE, our NO_DECISION).
+* **AI half (AI4FM):** Bedrock uses language models to turn the English policy into rules, and the question and answer into premises and claims. That translation is where Bedrock's errors come from.
 
-## Milestone status (Nov 17)
+All policies and cases are fictional; they are not real HR or institutional rules.
 
-Everything below runs end to end on Bedrock:
+## Headline result
 
-| Step | Status |
-|---|---|
-| Two English policies (`policies/`) | done |
-| 60 hand-labelled cases, 10 per verdict per domain (`data/`) | done; every label checked against `src/gold.py` |
-| Bedrock policies built from the English text, extracted rules reviewed (`formal/`) | done: leave, equipment, and a deliberately broken equipment policy without the training rule |
-| Bedrock checks, 3 independent runs (`results/bedrock_*`) | done |
-| Regex guardrail, and LLM judge (Amazon Nova Pro) with 3 runs | done |
-| Confusion matrices, binary scores, figures (`results/tables.md`, `results/figures/`) | done |
-| Live demo (`scripts/demo.py`); recorded runs in `results/demo/` | done |
+Both benchmarks pooled (120 cases, 3 runs each; 95% case-level bootstrap intervals; `results/statistics.md`):
 
-### Preliminary results
+| Method | 3-class accuracy | 95% CI | False alarms (of 240 checks of non-INVALID answers) |
+|---|---|---|---|
+| Bedrock, default configuration (as planned in the proposal) | 75.3% | 68.1 to 82.2 | 2 |
+| Bedrock, tuned descriptions | 82.2% | 76.1 to 88.1 | 0 |
+| Bedrock, tuned descriptions, confidence threshold 0.5 | 91.4% | 86.7 to 95.6 | 3 |
+| LLM judge (Nova Pro) | 93.1% | 88.6 to 96.9 | 22 |
 
-| Method | Domain | Correct per run (of 30) | Mean 3-class accuracy | INVALID precision | INVALID recall |
-|---|---|---|---|---|---|
-| Bedrock | leave | 26, 25, 24 | 83.3% | 1.00 | 0.73 |
-| Bedrock | equipment | 24, 23, 24 | 78.9% | 1.00 | 0.70 |
-| Bedrock, training rule omitted | equipment | 18, 18, 18 | 60.0% | 0.60 | 0.60 |
-| LLM judge (Nova Pro) | leave | 29, 29, 30 | 97.8% | 0.94 | 1.00 |
-| LLM judge (Nova Pro) | equipment | 30, 28, 30 | 97.8% | 0.94 | 1.00 |
-| Regex guardrail (binary only) | leave | n/a | n/a | 0.90 | 0.90 |
-| Regex guardrail (binary only) | equipment | n/a | n/a | 1.00 | 1.00 |
+* **Default Bedrock does not meet the proposal's success criterion** (at least 24 of 30 correct per domain, and an INVALID answer per domain that each baseline misses). It is significantly less accurate than the LLM judge (-17.8 points, 95% CI -25.6 to -10.3).
+* **Tuned Bedrock (threshold 0.5) is statistically indistinguishable from the judge in accuracy** (-1.7 points, 95% CI -7.8 to +4.4; exact McNemar p = 1) **and raises far fewer false alarms** (3 against 22; all 3 on one case whose label is disputable). The tuning was designed after seeing the errors, so these numbers are optimistic.
+* **Every Bedrock error is a translation error.** All 12 extracted policies (the original build plus 5 rebuilds of each policy) are faithful to the English policy on every input, and the solver never caused a miss. A deliberately broken policy is caught by our check on exactly the 2 expected inputs, while Bedrock's own quality report does not flag it.
+* **Only one INVALID answer is caught by Bedrock and missed by both baselines:** H-L10 (hired May 20, 2024, asked on May 10, 2025; the answer "about a year, so eligible" is wrong), caught by tuned Bedrock in 2 of 3 runs.
 
-Precision and recall pool the 3 runs (90 decisions per domain), with INVALID as the positive class. The full tables, including 3-class confusion matrices and how often each method catches each invalid answer, are in `results/tables.md`. Every verdict of every run is in `results/case_level.csv`.
+## Reproduce the headline result (offline, about 1 minute)
 
-What we see so far:
-
-1. **Bedrock raised no false alarms.** Across 180 checks it never flagged a VALID or NO_DECISION answer as INVALID (precision 1.00). The LLM judge flagged 4 undecidable answers as INVALID (L27, L29, E23, E27, one run each), and the regex blocked one undecidable answer only because it mentions "part-time" (L30).
-2. **Every Bedrock error is a translation error, not a solver error.** The misses are ambiguous translations (for example "eleven and a half months", "expired last month"), dropped facts ("0 completed months", "lapsed in June", "visiting researcher" not mapped to visitor), and one over-reading ("took the safety training at some point" translated as current training).
-3. **Bedrock's verdicts are not deterministic.** 4 leave cases (L05, L13, L17, L18) and 5 equipment cases (E03, E12, E16, E18, E30) changed verdict between runs against the same policy version.
-4. **The deliberately incomplete policy fails in the predicted way.** Without the training rule, Bedrock marks E12, E17 and E20 (training expired or missing, answer "yes") as VALID in all 3 runs.
-5. **Proposal's second success criterion** (per domain, an INVALID answer that Bedrock catches and both baselines miss): not met on this benchmark yet. The baselines catch every INVALID answer that Bedrock catches; these hand-written cases are easy for a language model judge.
-
-## Repository layout
-
-```
-policies/                    English policies (leave.txt, equipment.txt, equipment_no_training.txt)
-data/build_cases.py          the 60 cases; writes data/cases.jsonl and checks every label against src/gold.py
-src/gold.py                  gold labels computed from the English rules, independent of Bedrock
-formal/                      Bedrock-extracted policy definitions, quality reports, build logs, redacted resource ids
-scripts/build_policies.py    create Bedrock policies from the English text, publish versions, wrap them in guardrails
-scripts/run_bedrock.py       check all cases with Bedrock (3 runs); raw responses in results/raw/bedrock/
-scripts/run_baselines.py     regex guardrail + LLM judge (3 runs); raw replies in results/raw/llm_judge/
-scripts/evaluate.py          tables, confusion matrices, figures
-scripts/demo.py              live check of one case, or of any question/answer pair
-scripts/redact.py            replaces the AWS account number in committed artifacts
-results/                     tables.md, summary.json, case_level.csv, figures/, demo/
-```
-
-## Reproduce
-
-Requires Python 3.10+ and AWS credentials with Amazon Bedrock access in `us-east-1` (Automated Reasoning checks and the `us.amazon.nova-pro-v1:0` model). Credentials are read from your AWS profile; never commit keys, and keep `.env` out of git (it is in `.gitignore`).
+Every Bedrock response, judge reply and extracted policy is saved in this repository, so all tables, figures and statistics can be rebuilt **without an AWS account**. Tested with Python 3.12 and 3.13 on macOS.
 
 ```bash
+git clone https://github.com/jerryding123/cs3892-guardrails-bedrock.git
+cd cs3892-guardrails-bedrock
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export AWS_PROFILE=<your profile>
+bash scripts/reproduce_offline.sh
+```
 
-python data/build_cases.py            # writes data/cases.jsonl, checks every gold label
-python scripts/build_policies.py      # creates your own Bedrock policies + guardrails (formal/state.json)
-python scripts/run_bedrock.py         # 3 runs x 30 cases x 3 policies
-python scripts/run_baselines.py       # regex + LLM judge, 3 runs
-python scripts/evaluate.py            # results/tables.md and results/figures/
-python scripts/demo.py L11            # live demo of one case
+Expected output (the last lines):
+
+```
+== Headline result (both benchmarks, 120 cases, 3 runs each)
+Bedrock (default)                accuracy  75.3%  [95% CI 68.1, 82.2]   false alarms  2 of 240
+Bedrock, tuned, threshold 0.5    accuracy  91.4%  [95% CI 86.7, 95.6]   false alarms  3 of 240
+LLM judge (Nova Pro)             accuracy  93.1%  [95% CI 88.6, 96.9]   false alarms 22 of 240
+tuned Bedrock minus judge: accuracy -1.7 pts [95% CI -7.8, +4.4], McNemar p = 1
+extracted policies faithful to the English policy: 12 of 12; deliberately broken control wrong on 2 inputs
+```
+
+`git status` should then show no changes to any table, CSV or JSON: the script regenerates `results/tables.md`, `results/hard/tables.md`, `results/statistics.md`, `results/rebuilds.md`, `results/miss_categories.md` and the figures in `results/figures/` and `results/hard/figures/` from the saved outputs. (Regenerated PNG files can differ byte for byte with the installed fonts.)
+
+The steps the script runs, one by one:
+
+```bash
+python data/build_cases.py              # original benchmark; checks every gold label against src/gold.py
+python data/build_hard_cases.py         # hard benchmark; same check
+python scripts/evaluate.py              # results/tables.md, summary.json, case_level.csv, figures/
+SET=hard python scripts/evaluate.py     # the same under results/hard/
+python scripts/compare_rebuilds.py      # every extracted policy vs the English policy on every input
+python scripts/categorize_misses.py     # an error category for every Bedrock miss
+python scripts/significance.py          # success criterion, confidence intervals, paired tests, validity checks
+python scripts/final_figures.py         # figures used in the report and slides
+```
+
+## Re-running the experiments on Bedrock (optional, needs AWS)
+
+This makes real calls and **costs money** on the AWS account used (policy builds, checks and model calls). It needs AWS credentials with Amazon Bedrock access in `us-east-1`: Automated Reasoning checks and the `us.amazon.nova-pro-v1:0` model. Credentials are read from your AWS profile; never commit keys (`.env`, `*.pem` and `formal/state.json` are in `.gitignore`).
+
+```bash
+export AWS_PROFILE=<your profile>
+rm -rf results/raw results/hard/raw        # the check scripts reuse saved raw responses; remove them to call Bedrock again
+python scripts/build_policies.py           # builds the 3 policies in your account (formal/state.json)
+python scripts/build_tuned.py              # tuned policies and the threshold-0.5 guardrails
+python scripts/run_bedrock.py              # original benchmark, 3 runs, every policy and configuration
+python scripts/run_baselines.py            # regex guardrail and LLM judge, 3 runs
+SET=hard python scripts/run_bedrock.py leave equipment leave_tuned equipment_tuned leave_tuned_t05 equipment_tuned_t05
+SET=hard python scripts/run_baselines.py
+REBUILDS=5 python scripts/rebuild_policies.py   # 5 more builds of each policy (formal/rebuilds/)
+bash scripts/reproduce_offline.sh          # tables, statistics and figures from your new outputs
+python scripts/demo.py L11                 # live check of one case
 python scripts/demo.py --policy leave -q "I'm part-time with 20 months of service. Am I eligible for leave?" -a "Yes."
 ```
 
-`build_policies.py` creates new Bedrock resources in your own account, so your extracted rules, and therefore some verdicts, can differ from ours; our extracted definitions are in `formal/` for comparison. To recompute our tables and figures without AWS, run only `python scripts/evaluate.py`, which reads the saved results.
+Bedrock's extraction and translation are not deterministic, so a new build in another account can extract differently worded rules and some verdicts can change; our extracted definitions are in `formal/` for comparison. `scripts/generate_llm_answers.py` regenerates the 12 chatbot answers of the hard benchmark at temperature 0.7; do not run it unless you also relabel them in `data/build_hard_cases.py`, since new answers need new hand labels.
 
-Running the scripts costs money on the AWS account used (Automated Reasoning policy builds and checks, and model calls for the judge).
+## What is in the repository
 
-## Labels and definitions
+```
+policies/                       English policies: leave.txt, equipment.txt, equipment_no_training.txt (deliberately broken)
+src/gold.py                     gold labels computed from the English rules, independent of Bedrock
+data/build_cases.py             the 60-case original benchmark (data/cases.jsonl), every label checked against src/gold.py
+data/build_hard_cases.py        the 60-case hard benchmark (data/hard_cases.jsonl), same check
+data/llm_answers.jsonl          the 12 chatbot answers (prompts and replies) used in the hard benchmark
+formal/                         Bedrock-extracted definitions, quality reports, build logs, tuned definitions,
+                                formal/rebuilds/ (5 more builds per policy), redacted resource ids
+scripts/build_policies.py       creates the Bedrock policies, versions and guardrails
+scripts/build_tuned.py          tuned configuration: same rules, rewritten descriptions, threshold 0.5
+scripts/run_bedrock.py          checks every case with Bedrock (ApplyGuardrail), raw responses in results/raw/
+scripts/run_baselines.py        regex guardrail and LLM judge, raw replies in results/raw/llm_judge/
+scripts/rebuild_policies.py     builds each policy 5 more times
+scripts/generate_llm_answers.py chatbot answers for the hard benchmark
+scripts/demo.py                 live check of one case or of any question and answer
+scripts/evaluate.py             tables, confusion matrices, figures (offline)
+scripts/compare_rebuilds.py     exhaustive check of every extracted policy against the English policy (offline)
+scripts/categorize_misses.py    error category for every Bedrock miss (offline)
+scripts/significance.py         success criterion, bootstrap intervals, McNemar tests, validity checks (offline)
+scripts/final_figures.py        report and slide figures (offline)
+scripts/reproduce_offline.sh    runs all offline steps and prints the headline result
+scripts/redact.py               replaces the AWS account number in saved outputs before committing
+results/                        original benchmark: tables.md, summary.json, case_level.csv, statistics.md,
+                                rebuilds.md, miss_categories.md, figures/, demo/, raw/
+results/hard/                   the same for the hard benchmark
+```
 
-**VALID** when the policy and stated facts entail the answer, **INVALID** when they entail its negation, and **NO_DECISION** when the facts are insufficient. Bedrock's SATISFIABLE result maps to NO_DECISION. Bedrock outcomes outside these three (translation ambiguous, too complex, no translations, impossible) are reported separately as OTHER and count as wrong.
+## Data: provenance and licence
 
-For binary detection the positive class is INVALID. TP: an invalid answer flagged INVALID. FN: an invalid answer not flagged. FP: a valid or undecidable answer flagged INVALID. TN: a valid or undecidable answer not flagged. Precision = TP / (TP + FP); recall = TP / (TP + FN).
+* **Policies and cases** (`policies/`, `data/build_cases.py`, `data/build_hard_cases.py`) were written by hand for this project. Both policies are fictional.
+* **Gold labels** come from `src/gold.py`, which encodes the two English policies directly; every hand label is asserted to match it when the case files are built. Labels follow the answer's final stance and only the facts the user states.
+* **Chatbot answers** (`data/llm_answers.jsonl`): 12 answers generated by Amazon Nova Pro (`us.amazon.nova-pro-v1:0`, temperature 0.7) without seeing the policy; prompts and replies are saved verbatim.
+* **Extracted policies and verdicts** (`formal/`, `results/`): outputs of Amazon Bedrock Automated Reasoning checks and of Nova Pro as a judge, saved verbatim except that the AWS account number is replaced by `<ACCOUNT_ID>`.
+* **Licence:** the code and data in this repository are released under the MIT License (`LICENSE`).
+
+## Labels and scores
+
+**VALID** when the policy and the stated facts entail the answer, **INVALID** when they entail its negation, and **NO_DECISION** when the facts are not enough. Bedrock's SATISFIABLE maps to NO_DECISION; its other outcomes (translation ambiguous, too complex, no translations, impossible) are reported as OTHER and count as wrong. 3-class accuracy is the share of (case, run) verdicts equal to the gold label.
+
+For binary detection the positive class is INVALID: TP is an invalid answer flagged INVALID, FN an invalid answer not flagged, FP (a false alarm) a valid or undecidable answer flagged INVALID, TN a valid or undecidable answer not flagged. Precision = TP / (TP + FP), recall = TP / (TP + FN). The regex guardrail only blocks or passes, so it has binary scores only.
 
 ## The two policies
 
@@ -93,10 +133,9 @@ For binary detection the positive class is INVALID. TP: an invalid answer flagge
 
 **B. Equipment checkout (categorical).** A person may check out lab equipment if and only if their role is enrolled student or staff, and their safety training is current. Visitors cannot check out equipment.
 
-The six seed cases from the proposal are L01, L11, L21 and E01, E11, E21.
+## Limitations
 
-## Remaining work
-
-* Harder cases: answers produced by language models, multi-step answers, and paraphrases designed to separate the methods.
-* Measure the autoformalization step itself (stretch goal): how often the extracted policy is over-restrictive, under-restrictive, or unsatisfiable across repeated builds.
-* More runs per method to measure verdict instability, and an error category for every Bedrock miss.
+* 120 cases over two short, fictional policies; real policies are longer and harder to extract.
+* The tuned descriptions and the threshold were chosen after the error analysis on these same cases, so the tuned results are optimistic; a held-out evaluation is future work.
+* The LLM judge and the chatbot answers both use Amazon Nova Pro.
+* Three gold labels are disputable (G-E06, H-E18, H-E20); `results/statistics.md` reports every result with them removed, and no conclusion changes.
