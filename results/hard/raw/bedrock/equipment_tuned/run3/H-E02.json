@@ -1,0 +1,186 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "translationAmbiguous": {
+       "options": [
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole\n   |enrolled student|)",
+             "naturalLanguage": "personRole is equal to enrolled student"
+            },
+            {
+             "logic": "(= personSafetyTraining\n   notCurrent)",
+             "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [
+            {
+             "logic": "(= personSafetyTraining\n   current)",
+             "naturalLanguage": "personSafetyTraining is equal to current"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "isCheckoutAllowed",
+             "naturalLanguage": "isCheckoutAllowed is true"
+            }
+           ],
+           "untranslatedPremises": [
+            {
+             "text": "an eligible role"
+            }
+           ],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [],
+           "claims": [
+            {
+             "logic": "true",
+             "naturalLanguage": "true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": [
+            {
+             "text": "You are an enrolled student, which is an eligible role"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole\n   |enrolled student|)",
+             "naturalLanguage": "personRole is equal to enrolled student"
+            },
+            {
+             "logic": "(= personSafetyTraining\n   notCurrent)",
+             "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [],
+           "claims": [
+            {
+             "logic": "true",
+             "naturalLanguage": "true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": [
+            {
+             "text": "enrolled student, which is an eligible role"
+            },
+            {
+             "text": "Checkout needs two things: an eligible role and current safety training"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "differenceScenarios": [
+        {
+         "statements": []
+        },
+        {
+         "statements": [
+          {
+           "logic": "(= isCheckoutAllowed\n   false)",
+           "naturalLanguage": "isCheckoutAllowed is false"
+          },
+          {
+           "logic": "(= personSafetyTraining\n   current)",
+           "naturalLanguage": "personSafetyTraining is equal to current"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "noTranslations": {}
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 3229,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 217,
+      "total": 303
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "wl93neqa5i6q",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/wl93neqa5i6q",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 217,
+   "total": 303
+  }
+ }
+}

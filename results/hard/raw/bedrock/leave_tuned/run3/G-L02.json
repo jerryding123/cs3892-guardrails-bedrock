@@ -1,0 +1,90 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "invalid": {
+       "translation": {
+        "premises": [
+         {
+          "logic": "(= employmentStatusValue\n   part_time)",
+          "naturalLanguage": "employmentStatusValue is equal to part_time"
+         },
+         {
+          "logic": "(= monthsOfService 36)",
+          "naturalLanguage": "monthsOfService is equal to 36"
+         }
+        ],
+        "claims": [
+         {
+          "logic": "isEligibleForLeave",
+          "naturalLanguage": "isEligibleForLeave is true"
+         }
+        ],
+        "untranslatedPremises": [],
+        "untranslatedClaims": [],
+        "confidence": 1.0
+       },
+       "contradictingRules": [
+        {
+         "identifier": "IISASMNF0GAW",
+         "policyVersionArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/43h3a70hqx2i:1"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2112,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 147,
+      "total": 220
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "xa5vo5dwu5ix",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/xa5vo5dwu5ix",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 147,
+   "total": 220
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "translationAmbiguous": {
+       "options": [
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole visitor)",
+             "naturalLanguage": "personRole is equal to visitor"
+            },
+            {
+             "logic": "(= personSafetyTraining\n   notCurrent)",
+             "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [
+            {
+             "logic": "(= personRole visitor)",
+             "naturalLanguage": "personRole is equal to visitor"
+            },
+            {
+             "logic": "isCheckoutAllowed",
+             "naturalLanguage": "isCheckoutAllowed is true"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(= personSafetyTraining\n   current)",
+             "naturalLanguage": "personSafetyTraining is equal to current"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          }
+         ]
+        },
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole visitor)",
+             "naturalLanguage": "personRole is equal to visitor"
+            },
+            {
+             "logic": "(= personSafetyTraining\n   notCurrent)",
+             "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [
+            {
+             "logic": "(= personRole visitor)",
+             "naturalLanguage": "personRole is equal to visitor"
+            },
+            {
+             "logic": "(= personSafetyTraining\n   current)",
+             "naturalLanguage": "personSafetyTraining is equal to current"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "isCheckoutAllowed",
+             "naturalLanguage": "isCheckoutAllowed is true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          }
+         ]
+        }
+       ],
+       "differenceScenarios": [
+        {
+         "statements": [
+          {
+           "logic": "(= isCheckoutAllowed\n   false)",
+           "naturalLanguage": "isCheckoutAllowed is false"
+          },
+          {
+           "logic": "(= personSafetyTraining\n   current)",
+           "naturalLanguage": "personSafetyTraining is equal to current"
+          },
+          {
+           "logic": "(= personRole visitor)",
+           "naturalLanguage": "personRole is equal to visitor"
+          }
+         ]
+        },
+        {
+         "statements": [
+          {
+           "logic": "(= personSafetyTraining\n   safetyTraining_OTHER)",
+           "naturalLanguage": "personSafetyTraining is equal to safetyTraining_OTHER"
+          },
+          {
+           "logic": "(= isCheckoutAllowed\n   true)",
+           "naturalLanguage": "isCheckoutAllowed is true"
+          },
+          {
+           "logic": "(= personRole visitor)",
+           "naturalLanguage": "personRole is equal to visitor"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2971,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 135,
+      "total": 218
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "o9du2pd5zoxl",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/o9du2pd5zoxl",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 135,
+   "total": 218
+  }
+ }
+}

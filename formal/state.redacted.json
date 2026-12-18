@@ -31,5 +31,31 @@
     "guardrail_id": "xrllulnk0qd8",
     "guardrail_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/xrllulnk0qd8",
     "guardrail_version": "1"
+  },
+  "leave_tuned": {
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/43h3a70hqx2i",
+    "version_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/43h3a70hqx2i:1",
+    "definition_file": "formal/leave_tuned_definition.json",
+    "guardrail_id": "xa5vo5dwu5ix",
+    "guardrail_version": "1",
+    "confidence_threshold": null
+  },
+  "leave_tuned_t05": {
+    "guardrail_id": "eqrfy5tln2fr",
+    "guardrail_version": "1",
+    "confidence_threshold": 0.5
+  },
+  "equipment_tuned": {
+    "policy_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/k6qilr3tj9ag",
+    "version_arn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/k6qilr3tj9ag:1",
+    "definition_file": "formal/equipment_tuned_definition.json",
+    "guardrail_id": "wl93neqa5i6q",
+    "guardrail_version": "1",
+    "confidence_threshold": null
+  },
+  "equipment_tuned_t05": {
+    "guardrail_id": "onrk6yy7obss",
+    "guardrail_version": "1",
+    "confidence_threshold": 0.5
   }
 }

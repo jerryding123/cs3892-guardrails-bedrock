@@ -17,9 +17,11 @@ def scrub(text):
 
 changed = 0
 paths = glob.glob(os.path.join(ROOT, "results", "**", "*.json*"), recursive=True) + \
-    glob.glob(os.path.join(ROOT, "formal", "*_*.json"))
+    glob.glob(os.path.join(ROOT, "formal", "*_*.json")) + \
+    glob.glob(os.path.join(ROOT, "formal", "rebuilds", "*.json")) + \
+    glob.glob(os.path.join(ROOT, "results", "*.log"))
 for p in paths:
-    if p.endswith("state.json"):
+    if p == os.path.join(ROOT, "formal", "state.json"):
         continue
     s = open(p).read()
     t = scrub(s)

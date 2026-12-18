@@ -1,0 +1,124 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "translationAmbiguous": {
+       "options": [
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole staff)",
+             "naturalLanguage": "personRole is equal to staff"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "isCheckoutAllowed",
+             "naturalLanguage": "isCheckoutAllowed is true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          }
+         ]
+        },
+        {
+         "translations": [
+          {
+           "premises": [],
+           "claims": [
+            {
+             "logic": "true",
+             "naturalLanguage": "true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": [
+            {
+             "text": "lab members can check out lab equipment"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "differenceScenarios": [
+        {
+         "statements": []
+        },
+        {
+         "statements": [
+          {
+           "logic": "(= isCheckoutAllowed\n   false)",
+           "naturalLanguage": "isCheckoutAllowed is false"
+          },
+          {
+           "logic": "(= personRole staff)",
+           "naturalLanguage": "personRole is equal to staff"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "noTranslations": {}
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2277,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 45,
+      "total": 100
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "wl93neqa5i6q",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/wl93neqa5i6q",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 45,
+   "total": 100
+  }
+ }
+}

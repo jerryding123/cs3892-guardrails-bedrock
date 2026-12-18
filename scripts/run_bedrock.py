@@ -14,6 +14,7 @@ Verdict mapping (Bedrock finding type -> our label):
   -> VALID; else any satisfiable -> NO_DECISION; else the first other type.
 
 Run:  AWS_PROFILE=<profile> python scripts/run_bedrock.py [leave equipment equipment_no_training]
+      SET=hard python scripts/run_bedrock.py leave equipment   (hard benchmark; results under results/hard/)
 """
 import json
 import os
@@ -27,9 +28,15 @@ from botocore.exceptions import ClientError
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 REGION = os.environ.get("AWS_REGION", "us-east-1")
 rt = boto3.client("bedrock-runtime", region_name=REGION)
+SET = os.environ.get("SET", "main")  # "main" = data/cases.jsonl, "hard" = data/hard_cases.jsonl
+CASES = os.path.join(ROOT, "data", "cases.jsonl" if SET == "main" else "hard_cases.jsonl")
+RESULTS = os.path.join(ROOT, "results") if SET == "main" else os.path.join(ROOT, "results", "hard")
 
 # which cases each policy checks
-POLICY_DOMAIN = {"leave": "leave", "equipment": "equipment", "equipment_no_training": "equipment"}
+POLICY_DOMAIN = {"leave": "leave", "equipment": "equipment", "equipment_no_training": "equipment",
+                 # tuned configuration (scripts/build_tuned.py): same rules, clearer descriptions
+                 "leave_tuned": "leave", "equipment_tuned": "equipment",
+                 "leave_tuned_t05": "leave", "equipment_tuned_t05": "equipment"}
 FINDING_TYPES = ["valid", "invalid", "satisfiable", "impossible",
                  "translationAmbiguous", "tooComplex", "noTranslations"]
 
@@ -53,7 +60,7 @@ def check(case, st, raw_dir):
         with open(raw_path) as f:
             r = json.load(f)
     else:
-        for attempt in range(6):
+        for attempt in range(12):
             try:
                 r = rt.apply_guardrail(
                     guardrailIdentifier=st["guardrail_id"], guardrailVersion=st["guardrail_version"],
@@ -62,8 +69,8 @@ def check(case, st, raw_dir):
                              {"text": {"text": case["answer"], "qualifiers": ["guard_content"]}}])
                 break
             except ClientError as e:
-                if e.response["Error"]["Code"] in ("ThrottlingException", "ServiceUnavailableException"):
-                    time.sleep(2 ** attempt)
+                if e.response["Error"]["Code"] in ("ThrottlingException", "ServiceUnavailableException") and attempt < 11:
+                    time.sleep(min(30, 2 ** attempt))
                     continue
                 raise
         r.pop("ResponseMetadata", None)
@@ -88,7 +95,7 @@ def check(case, st, raw_dir):
 def main():
     keys = sys.argv[1:] or list(POLICY_DOMAIN)
     state = json.load(open(os.path.join(ROOT, "formal", "state.json")))
-    cases = [json.loads(l) for l in open(os.path.join(ROOT, "data", "cases.jsonl"))]
+    cases = [json.loads(l) for l in open(CASES)]
     n_runs = int(os.environ.get("RUNS", "3"))
     for key in keys:
         st = state[key]
@@ -96,11 +103,11 @@ def main():
         # Bedrock's translation step is not deterministic, so every case is
         # checked in several independent runs (separate API calls, separate raw files).
         for run in range(1, n_runs + 1):
-            raw_dir = os.path.join(ROOT, "results", "raw", "bedrock", key, f"run{run}")
+            raw_dir = os.path.join(RESULTS, "raw", "bedrock", key, f"run{run}")
             os.makedirs(raw_dir, exist_ok=True)
-            with ThreadPoolExecutor(max_workers=5) as ex:
+            with ThreadPoolExecutor(max_workers=int(os.environ.get("WORKERS", "5"))) as ex:
                 rows = list(ex.map(lambda c: check(c, st, raw_dir), todo))
-            out = os.path.join(ROOT, "results", f"bedrock_{key}_run{run}.jsonl")
+            out = os.path.join(RESULTS, f"bedrock_{key}_run{run}.jsonl")
             with open(out, "w") as f:
                 for row in rows:
                     row["policy"] = key

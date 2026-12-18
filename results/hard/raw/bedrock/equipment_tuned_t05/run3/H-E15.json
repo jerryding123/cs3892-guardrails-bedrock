@@ -1,0 +1,177 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "valid": {
+       "translation": {
+        "premises": [
+         {
+          "logic": "(= personRole\n   |enrolled student|)",
+          "naturalLanguage": "personRole is equal to enrolled student"
+         }
+        ],
+        "claims": [
+         {
+          "logic": "true",
+          "naturalLanguage": "true"
+         }
+        ],
+        "untranslatedPremises": [],
+        "untranslatedClaims": [
+         {
+          "text": "the safety training requirement only applies to students"
+         }
+        ],
+        "confidence": 1.0
+       },
+       "claimsTrueScenario": {
+        "statements": [
+         {
+          "logic": "(= isCheckoutAllowed\n   true)",
+          "naturalLanguage": "isCheckoutAllowed is true"
+         },
+         {
+          "logic": "(= personSafetyTraining\n   current)",
+          "naturalLanguage": "personSafetyTraining is equal to current"
+         },
+         {
+          "logic": "(= personRole\n   |enrolled student|)",
+          "naturalLanguage": "personRole is equal to enrolled student"
+         }
+        ]
+       },
+       "supportingRules": []
+      }
+     },
+     {
+      "valid": {
+       "translation": {
+        "premises": [
+         {
+          "logic": "(not (= personRole\n        |enrolled student|))",
+          "naturalLanguage": "personRole is not equal to enrolled student"
+         }
+        ],
+        "claims": [
+         {
+          "logic": "true",
+          "naturalLanguage": "true"
+         }
+        ],
+        "untranslatedPremises": [],
+        "untranslatedClaims": [
+         {
+          "text": "the safety training requirement only applies to students"
+         }
+        ],
+        "confidence": 1.0
+       },
+       "claimsTrueScenario": {
+        "statements": [
+         {
+          "logic": "(= isCheckoutAllowed\n   true)",
+          "naturalLanguage": "isCheckoutAllowed is true"
+         },
+         {
+          "logic": "(= personSafetyTraining\n   current)",
+          "naturalLanguage": "personSafetyTraining is equal to current"
+         },
+         {
+          "logic": "(= personRole staff)",
+          "naturalLanguage": "personRole is equal to staff"
+         }
+        ]
+       },
+       "supportingRules": []
+      }
+     },
+     {
+      "invalid": {
+       "translation": {
+        "premises": [
+         {
+          "logic": "(= personRole staff)",
+          "naturalLanguage": "personRole is equal to staff"
+         },
+         {
+          "logic": "(= personSafetyTraining\n   notCurrent)",
+          "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+         }
+        ],
+        "claims": [
+         {
+          "logic": "isCheckoutAllowed",
+          "naturalLanguage": "isCheckoutAllowed is true"
+         }
+        ],
+        "untranslatedPremises": [],
+        "untranslatedClaims": [],
+        "confidence": 1.0
+       },
+       "contradictingRules": [
+        {
+         "identifier": "XXSD0Z98EYAR",
+         "policyVersionArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/k6qilr3tj9ag:1"
+        }
+       ]
+      }
+     },
+     {
+      "noTranslations": {}
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2487,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 131,
+      "total": 203
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "onrk6yy7obss",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/onrk6yy7obss",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 131,
+   "total": 203
+  }
+ }
+}

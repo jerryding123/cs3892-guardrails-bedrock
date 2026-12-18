@@ -1,0 +1,147 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "translationAmbiguous": {
+       "options": [
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= employmentStatusValue\n   full_time)",
+             "naturalLanguage": "employmentStatusValue is equal to full_time"
+            },
+            {
+             "logic": "(= monthsOfService 9)",
+             "naturalLanguage": "monthsOfService is equal to 9"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "isEligibleForLeave",
+             "naturalLanguage": "isEligibleForLeave is true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          }
+         ]
+        },
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= employmentStatusValue\n   full_time)",
+             "naturalLanguage": "employmentStatusValue is equal to full_time"
+            },
+            {
+             "logic": "(= monthsOfService\n   (div 300 30))",
+             "naturalLanguage": "monthsOfService is equal to div(300, 30)"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "isEligibleForLeave",
+             "naturalLanguage": "isEligibleForLeave is true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          }
+         ]
+        }
+       ],
+       "differenceScenarios": [
+        {
+         "statements": [
+          {
+           "logic": "(= employmentStatusValue\n   full_time)",
+           "naturalLanguage": "employmentStatusValue is equal to full_time"
+          },
+          {
+           "logic": "(= monthsOfService 10)",
+           "naturalLanguage": "monthsOfService is equal to 10"
+          },
+          {
+           "logic": "(= isEligibleForLeave\n   false)",
+           "naturalLanguage": "isEligibleForLeave is false"
+          }
+         ]
+        },
+        {
+         "statements": [
+          {
+           "logic": "(= employmentStatusValue\n   full_time)",
+           "naturalLanguage": "employmentStatusValue is equal to full_time"
+          },
+          {
+           "logic": "(= isEligibleForLeave\n   false)",
+           "naturalLanguage": "isEligibleForLeave is false"
+          },
+          {
+           "logic": "(= monthsOfService 9)",
+           "naturalLanguage": "monthsOfService is equal to 9"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2163,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 61,
+      "total": 128
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "eqrfy5tln2fr",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/eqrfy5tln2fr",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 61,
+   "total": 128
+  }
+ }
+}

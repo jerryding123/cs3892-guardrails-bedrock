@@ -1,0 +1,110 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "valid": {
+       "translation": {
+        "premises": [
+         {
+          "logic": "(not (= employmentStatusValue\n        part_time))",
+          "naturalLanguage": "employmentStatusValue is not equal to part_time"
+         },
+         {
+          "logic": "(= monthsOfService 15)",
+          "naturalLanguage": "monthsOfService is equal to 15"
+         }
+        ],
+        "claims": [
+         {
+          "logic": "isEligibleForLeave",
+          "naturalLanguage": "isEligibleForLeave is true"
+         }
+        ],
+        "untranslatedPremises": [],
+        "untranslatedClaims": [],
+        "confidence": 1.0
+       },
+       "claimsTrueScenario": {
+        "statements": [
+         {
+          "logic": "(= isEligibleForLeave\n   true)",
+          "naturalLanguage": "isEligibleForLeave is true"
+         },
+         {
+          "logic": "(= monthsOfService 15)",
+          "naturalLanguage": "monthsOfService is equal to 15"
+         },
+         {
+          "logic": "(= employmentStatusValue\n   full_time)",
+          "naturalLanguage": "employmentStatusValue is equal to full_time"
+         }
+        ]
+       },
+       "supportingRules": [
+        {
+         "identifier": "PXI9P44H914X",
+         "policyVersionArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/i83lh6qa6p41:1"
+        },
+        {
+         "identifier": "PBUYEPFMA7Z1",
+         "policyVersionArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/i83lh6qa6p41:1"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2249,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 29,
+      "total": 111
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "ce6t8060ktvy",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/ce6t8060ktvy",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 29,
+   "total": 111
+  }
+ }
+}

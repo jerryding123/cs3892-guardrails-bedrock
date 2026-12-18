@@ -1,0 +1,176 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "invalid": {
+       "translation": {
+        "premises": [
+         {
+          "logic": "(= personRole\n   |enrolled student|)",
+          "naturalLanguage": "personRole is equal to enrolled student"
+         },
+         {
+          "logic": "(= personSafetyTraining\n   current)",
+          "naturalLanguage": "personSafetyTraining is equal to current"
+         }
+        ],
+        "claims": [
+         {
+          "logic": "(not isCheckoutAllowed)",
+          "naturalLanguage": "isCheckoutAllowed is false"
+         }
+        ],
+        "untranslatedPremises": [
+         {
+          "text": "I accidentally dropped and cracked a lab tripod"
+         }
+        ],
+        "untranslatedClaims": [],
+        "confidence": 0.5
+       },
+       "contradictingRules": [
+        {
+         "identifier": "W2VYX3AQTGO6",
+         "policyVersionArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/k6qilr3tj9ag:1"
+        }
+       ]
+      }
+     },
+     {
+      "translationAmbiguous": {
+       "options": [
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole\n   |enrolled student|)",
+             "naturalLanguage": "personRole is equal to enrolled student"
+            },
+            {
+             "logic": "(= personSafetyTraining\n   current)",
+             "naturalLanguage": "personSafetyTraining is equal to current"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [
+            {
+             "text": "I accidentally dropped and cracked a lab tripod"
+            }
+           ],
+           "untranslatedClaims": []
+          }
+         ]
+        },
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole\n   |enrolled student|)",
+             "naturalLanguage": "personRole is equal to enrolled student"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [
+            {
+             "text": "students who have damaged equipment before"
+            }
+           ],
+           "untranslatedClaims": []
+          }
+         ]
+        }
+       ],
+       "differenceScenarios": [
+        {
+         "statements": [
+          {
+           "logic": "(= isCheckoutAllowed\n   true)",
+           "naturalLanguage": "isCheckoutAllowed is true"
+          },
+          {
+           "logic": "(= personSafetyTraining\n   notCurrent)",
+           "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+          },
+          {
+           "logic": "(= personRole\n   |enrolled student|)",
+           "naturalLanguage": "personRole is equal to enrolled student"
+          }
+         ]
+        },
+        {
+         "statements": []
+        }
+       ]
+      }
+     },
+     {
+      "noTranslations": {}
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2302,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 78,
+      "total": 242
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "onrk6yy7obss",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/onrk6yy7obss",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 78,
+   "total": 242
+  }
+ }
+}

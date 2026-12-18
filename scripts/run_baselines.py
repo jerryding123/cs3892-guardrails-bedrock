@@ -12,6 +12,7 @@
    reply is saved under results/raw/llm_judge/.
 
 Run:  AWS_PROFILE=<profile> python scripts/run_baselines.py
+      SET=hard python scripts/run_baselines.py   (hard benchmark; results under results/hard/)
 """
 import json
 import os
@@ -24,6 +25,9 @@ from botocore.exceptions import ClientError
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 JUDGE_MODEL = "us.amazon.nova-pro-v1:0"
+SET = os.environ.get("SET", "main")  # "main" = data/cases.jsonl, "hard" = data/hard_cases.jsonl
+CASES = os.path.join(ROOT, "data", "cases.jsonl" if SET == "main" else "hard_cases.jsonl")
+RESULTS = os.path.join(ROOT, "results") if SET == "main" else os.path.join(ROOT, "results", "hard")
 
 # ----------------------------- regex guardrail -----------------------------
 NEG = re.compile(r"^\s*no\b|\bnot eligible\b|\bcannot\b|\bcan't\b|\bnot allowed\b|\bmay not\b|"
@@ -95,7 +99,7 @@ Reply with exactly one word: VALID, INVALID, or NO_DECISION."""
 
 
 def llm_judge(case, rt, policies, run):
-    raw_path = os.path.join(ROOT, "results", "raw", "llm_judge", f"run{run}", case["id"] + ".json")
+    raw_path = os.path.join(RESULTS, "raw", "llm_judge", f"run{run}", case["id"] + ".json")
     if os.path.exists(raw_path):
         with open(raw_path) as f:
             rec = json.load(f)
@@ -120,17 +124,17 @@ def llm_judge(case, rt, policies, run):
 
 
 def main():
-    cases = [json.loads(l) for l in open(os.path.join(ROOT, "data", "cases.jsonl"))]
+    cases = [json.loads(l) for l in open(CASES)]
     policies = {d: open(os.path.join(ROOT, "policies", f"{d}.txt")).read() for d in ("leave", "equipment")}
     rt = boto3.client("bedrock-runtime", region_name=os.environ.get("AWS_REGION", "us-east-1"))
     n_runs = int(os.environ.get("RUNS", "3"))
     judged = {}  # run -> list of verdicts, same order as cases
     for run in range(1, n_runs + 1):
-        os.makedirs(os.path.join(ROOT, "results", "raw", "llm_judge", f"run{run}"), exist_ok=True)
+        os.makedirs(os.path.join(RESULTS, "raw", "llm_judge", f"run{run}"), exist_ok=True)
         with ThreadPoolExecutor(max_workers=5) as ex:
             judged[run] = list(ex.map(lambda c: llm_judge(c, rt, policies, run), cases))
     # one row per case; the regex filter is deterministic, so it runs once
-    with open(os.path.join(ROOT, "results", "baselines.jsonl"), "w") as f:
+    with open(os.path.join(RESULTS, "baselines.jsonl"), "w") as f:
         for i, c in enumerate(cases):
             f.write(json.dumps({"id": c["id"], "domain": c["domain"], "label": c["label"],
                                 "regex": regex_guardrail(c),

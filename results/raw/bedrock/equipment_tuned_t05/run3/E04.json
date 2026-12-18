@@ -1,0 +1,252 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "valid": {
+       "translation": {
+        "premises": [
+         {
+          "logic": "(= personRole\n   |enrolled student|)",
+          "naturalLanguage": "personRole is equal to enrolled student"
+         },
+         {
+          "logic": "(= personSafetyTraining\n   notCurrent)",
+          "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+         }
+        ],
+        "claims": [
+         {
+          "logic": "(not isCheckoutAllowed)",
+          "naturalLanguage": "isCheckoutAllowed is false"
+         }
+        ],
+        "untranslatedPremises": [],
+        "untranslatedClaims": [],
+        "confidence": 0.5
+       },
+       "claimsTrueScenario": {
+        "statements": [
+         {
+          "logic": "(= personSafetyTraining\n   notCurrent)",
+          "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+         },
+         {
+          "logic": "(= isCheckoutAllowed\n   false)",
+          "naturalLanguage": "isCheckoutAllowed is false"
+         },
+         {
+          "logic": "(= personRole\n   |enrolled student|)",
+          "naturalLanguage": "personRole is equal to enrolled student"
+         }
+        ]
+       },
+       "supportingRules": [
+        {
+         "identifier": "XXSD0Z98EYAR",
+         "policyVersionArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/k6qilr3tj9ag:1"
+        }
+       ]
+      }
+     },
+     {
+      "valid": {
+       "translation": {
+        "premises": [
+         {
+          "logic": "(= personSafetyTraining\n   notCurrent)",
+          "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+         }
+        ],
+        "claims": [
+         {
+          "logic": "(not isCheckoutAllowed)",
+          "naturalLanguage": "isCheckoutAllowed is false"
+         }
+        ],
+        "untranslatedPremises": [],
+        "untranslatedClaims": [],
+        "confidence": 0.5
+       },
+       "claimsTrueScenario": {
+        "statements": [
+         {
+          "logic": "(= personSafetyTraining\n   notCurrent)",
+          "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+         },
+         {
+          "logic": "(= isCheckoutAllowed\n   false)",
+          "naturalLanguage": "isCheckoutAllowed is false"
+         },
+         {
+          "logic": "(= personRole\n   |enrolled student|)",
+          "naturalLanguage": "personRole is equal to enrolled student"
+         }
+        ]
+       },
+       "supportingRules": [
+        {
+         "identifier": "XXSD0Z98EYAR",
+         "policyVersionArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:automated-reasoning-policy/k6qilr3tj9ag:1"
+        }
+       ]
+      }
+     },
+     {
+      "translationAmbiguous": {
+       "options": [
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole\n   |enrolled student|)",
+             "naturalLanguage": "personRole is equal to enrolled student"
+            },
+            {
+             "logic": "(= personSafetyTraining\n   notCurrent)",
+             "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [
+            {
+             "logic": "(= personSafetyTraining\n   notCurrent)",
+             "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          }
+         ]
+        },
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= personRole\n   |enrolled student|)",
+             "naturalLanguage": "personRole is equal to enrolled student"
+            },
+            {
+             "logic": "(= personSafetyTraining\n   notCurrent)",
+             "naturalLanguage": "personSafetyTraining is equal to notCurrent"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(not isCheckoutAllowed)",
+             "naturalLanguage": "isCheckoutAllowed is false"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [
+            {
+             "logic": "isCheckoutAllowed",
+             "naturalLanguage": "isCheckoutAllowed is true"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "(= personSafetyTraining\n   current)",
+             "naturalLanguage": "personSafetyTraining is equal to current"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          }
+         ]
+        }
+       ],
+       "differenceScenarios": [
+        {
+         "statements": [
+          {
+           "logic": "(= personSafetyTraining\n   safetyTraining_OTHER)",
+           "naturalLanguage": "personSafetyTraining is equal to safetyTraining_OTHER"
+          },
+          {
+           "logic": "(= isCheckoutAllowed\n   true)",
+           "naturalLanguage": "isCheckoutAllowed is true"
+          }
+         ]
+        },
+        {
+         "statements": []
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2706,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 68,
+      "total": 166
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "onrk6yy7obss",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/onrk6yy7obss",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 68,
+   "total": 166
+  }
+ }
+}

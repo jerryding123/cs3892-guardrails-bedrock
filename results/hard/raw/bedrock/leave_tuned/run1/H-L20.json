@@ -1,0 +1,151 @@
+{
+ "usage": {
+  "topicPolicyUnits": 0,
+  "contentPolicyUnits": 0,
+  "wordPolicyUnits": 0,
+  "sensitiveInformationPolicyUnits": 0,
+  "sensitiveInformationPolicyFreeUnits": 0,
+  "contextualGroundingPolicyUnits": 0,
+  "contentPolicyImageUnits": 0,
+  "automatedReasoningPolicyUnits": 1,
+  "automatedReasoningPolicies": 1
+ },
+ "action": "NONE",
+ "actionReason": "No action.",
+ "outputs": [],
+ "assessments": [
+  {
+   "automatedReasoningPolicy": {
+    "findings": [
+     {
+      "translationAmbiguous": {
+       "options": [
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= employmentStatusValue\n   full_time)",
+             "naturalLanguage": "employmentStatusValue is equal to full_time"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "isEligibleForLeave",
+             "naturalLanguage": "isEligibleForLeave is true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [],
+           "claims": [
+            {
+             "logic": "(= isEligibleForLeave\n   (and (= employmentStatusValue\n           full_time)\n        (>= monthsOfService 12)))",
+             "naturalLanguage": "isEligibleForLeave is equal to employmentStatusValue is equal to full_time and monthsOfService is at least 12"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          }
+         ]
+        },
+        {
+         "translations": [
+          {
+           "premises": [
+            {
+             "logic": "(= employmentStatusValue\n   full_time)",
+             "naturalLanguage": "employmentStatusValue is equal to full_time"
+            }
+           ],
+           "claims": [
+            {
+             "logic": "isEligibleForLeave",
+             "naturalLanguage": "isEligibleForLeave is true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": []
+          },
+          {
+           "premises": [],
+           "claims": [
+            {
+             "logic": "true",
+             "naturalLanguage": "true"
+            }
+           ],
+           "untranslatedPremises": [],
+           "untranslatedClaims": [
+            {
+             "text": "The policy requires full-time status and 12 completed months"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "differenceScenarios": [
+        {
+         "statements": []
+        },
+        {
+         "statements": [
+          {
+           "logic": "(= employmentStatusValue\n   part_time)",
+           "naturalLanguage": "employmentStatusValue is equal to part_time"
+          },
+          {
+           "logic": "(= isEligibleForLeave\n   true)",
+           "naturalLanguage": "isEligibleForLeave is true"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "noTranslations": {}
+     }
+    ]
+   },
+   "invocationMetrics": {
+    "guardrailProcessingLatency": 2814,
+    "usage": {
+     "topicPolicyUnits": 0,
+     "contentPolicyUnits": 0,
+     "wordPolicyUnits": 0,
+     "sensitiveInformationPolicyUnits": 0,
+     "sensitiveInformationPolicyFreeUnits": 0,
+     "contextualGroundingPolicyUnits": 0,
+     "contentPolicyImageUnits": 0,
+     "automatedReasoningPolicyUnits": 1,
+     "automatedReasoningPolicies": 1
+    },
+    "guardrailCoverage": {
+     "textCharacters": {
+      "guarded": 138,
+      "total": 186
+     }
+    }
+   },
+   "appliedGuardrailDetails": {
+    "guardrailId": "xa5vo5dwu5ix",
+    "guardrailVersion": "1",
+    "guardrailArn": "arn:aws:bedrock:us-east-1:<ACCOUNT_ID>:guardrail/xa5vo5dwu5ix",
+    "guardrailOrigin": [
+     "REQUEST"
+    ],
+    "guardrailOwnership": "SELF"
+   }
+  }
+ ],
+ "guardrailCoverage": {
+  "textCharacters": {
+   "guarded": 138,
+   "total": 186
+  }
+ }
+}

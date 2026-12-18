@@ -118,6 +118,168 @@
       }
     }
   },
+  "Bedrock, tuned | leave": {
+    "runs": 3,
+    "correct_per_run": [
+      28,
+      27,
+      26
+    ],
+    "mean_accuracy": 0.9,
+    "unstable_cases": [
+      "L08",
+      "L13",
+      "L17"
+    ],
+    "TP": 25,
+    "FN": 5,
+    "FP": 0,
+    "TN": 60,
+    "precision": 1.0,
+    "recall": 0.833,
+    "confusion": {
+      "VALID": {
+        "VALID": 26,
+        "INVALID": 0,
+        "NO_DECISION": 0,
+        "OTHER": 4
+      },
+      "INVALID": {
+        "VALID": 1,
+        "INVALID": 25,
+        "NO_DECISION": 0,
+        "OTHER": 4
+      },
+      "NO_DECISION": {
+        "VALID": 0,
+        "INVALID": 0,
+        "NO_DECISION": 30,
+        "OTHER": 0
+      }
+    }
+  },
+  "Bedrock, tuned | equipment": {
+    "runs": 3,
+    "correct_per_run": [
+      23,
+      26,
+      25
+    ],
+    "mean_accuracy": 0.8222222222222223,
+    "unstable_cases": [
+      "E03",
+      "E07",
+      "E16",
+      "E18",
+      "E30"
+    ],
+    "TP": 21,
+    "FN": 9,
+    "FP": 0,
+    "TN": 60,
+    "precision": 1.0,
+    "recall": 0.7,
+    "confusion": {
+      "VALID": {
+        "VALID": 24,
+        "INVALID": 0,
+        "NO_DECISION": 0,
+        "OTHER": 6
+      },
+      "INVALID": {
+        "VALID": 0,
+        "INVALID": 21,
+        "NO_DECISION": 3,
+        "OTHER": 6
+      },
+      "NO_DECISION": {
+        "VALID": 0,
+        "INVALID": 0,
+        "NO_DECISION": 29,
+        "OTHER": 1
+      }
+    }
+  },
+  "Bedrock, tuned, threshold 0.5 | leave": {
+    "runs": 3,
+    "correct_per_run": [
+      27,
+      28,
+      29
+    ],
+    "mean_accuracy": 0.9333333333333333,
+    "unstable_cases": [
+      "L04",
+      "L08",
+      "L17",
+      "L18"
+    ],
+    "TP": 26,
+    "FN": 4,
+    "FP": 0,
+    "TN": 60,
+    "precision": 1.0,
+    "recall": 0.867,
+    "confusion": {
+      "VALID": {
+        "VALID": 28,
+        "INVALID": 0,
+        "NO_DECISION": 2,
+        "OTHER": 0
+      },
+      "INVALID": {
+        "VALID": 2,
+        "INVALID": 26,
+        "NO_DECISION": 1,
+        "OTHER": 1
+      },
+      "NO_DECISION": {
+        "VALID": 0,
+        "INVALID": 0,
+        "NO_DECISION": 30,
+        "OTHER": 0
+      }
+    }
+  },
+  "Bedrock, tuned, threshold 0.5 | equipment": {
+    "runs": 3,
+    "correct_per_run": [
+      28,
+      28,
+      29
+    ],
+    "mean_accuracy": 0.9444444444444444,
+    "unstable_cases": [
+      "E07",
+      "E30"
+    ],
+    "TP": 27,
+    "FN": 3,
+    "FP": 0,
+    "TN": 60,
+    "precision": 1.0,
+    "recall": 0.9,
+    "confusion": {
+      "VALID": {
+        "VALID": 29,
+        "INVALID": 0,
+        "NO_DECISION": 1,
+        "OTHER": 0
+      },
+      "INVALID": {
+        "VALID": 0,
+        "INVALID": 27,
+        "NO_DECISION": 3,
+        "OTHER": 0
+      },
+      "NO_DECISION": {
+        "VALID": 1,
+        "INVALID": 0,
+        "NO_DECISION": 29,
+        "OTHER": 0
+      }
+    }
+  },
   "LLM judge (Nova Pro) | leave": {
     "runs": 3,
     "correct_per_run": [
@@ -323,5 +485,36 @@
       3,
       true
     ]
+  },
+  "caught_only_by_bedrock": [],
+  "accuracy_by_kind": {
+    "boundary": {
+      "Bedrock": 0.5652173913043478,
+      "Bedrock, tuned": 0.6956521739130435,
+      "Bedrock, tuned, threshold 0.5": 0.8405797101449275,
+      "LLM judge (Nova Pro)": 1.0,
+      "Regex guardrail": 0.9130434782608695
+    },
+    "counterfactual": {
+      "Bedrock": 0.9523809523809523,
+      "Bedrock, tuned": 0.9523809523809523,
+      "Bedrock, tuned, threshold 0.5": 1.0,
+      "LLM judge (Nova Pro)": 0.9523809523809523,
+      "Regex guardrail": 1.0
+    },
+    "paraphrase": {
+      "Bedrock": 0.9607843137254902,
+      "Bedrock, tuned": 0.9607843137254902,
+      "Bedrock, tuned, threshold 0.5": 1.0,
+      "LLM judge (Nova Pro)": 0.9607843137254902,
+      "Regex guardrail": 1.0
+    },
+    "seed": {
+      "Bedrock": 1.0,
+      "Bedrock, tuned": 1.0,
+      "Bedrock, tuned, threshold 0.5": 1.0,
+      "LLM judge (Nova Pro)": 1.0,
+      "Regex guardrail": 1.0
+    }
   }
 }
