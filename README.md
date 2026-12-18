@@ -21,8 +21,8 @@ Both benchmarks pooled (120 cases, 3 runs each; 95% case-level bootstrap interva
 | LLM judge (Nova Pro) | 93.1% | 88.6 to 96.9 | 22 |
 
 * **Default Bedrock does not meet the proposal's success criterion** (at least 24 of 30 correct per domain, and an INVALID answer per domain that each baseline misses). It is significantly less accurate than the LLM judge (-17.8 points, 95% CI -25.6 to -10.3).
-* **Tuned Bedrock (threshold 0.5) is statistically indistinguishable from the judge in accuracy** (-1.7 points, 95% CI -7.8 to +4.4; exact McNemar p = 1) **and raises far fewer false alarms** (3 against 22; all 3 on one case whose label is disputable). The tuning was designed after seeing the errors, so these numbers are optimistic.
-* **Every Bedrock error is a translation error.** All 12 extracted policies (the original build plus 5 rebuilds of each policy) are faithful to the English policy on every input, and the solver never caused a miss. A deliberately broken policy is caught by our check on exactly the 2 expected inputs, while Bedrock's own quality report does not flag it.
+* **Tuned Bedrock (threshold 0.5) is not significantly different from the judge in accuracy** (-1.7 points, 95% CI -7.8 to +4.4; exact McNemar p = 1) **and raises far fewer false alarms** (3 against 22; all 3 on one case whose label is disputable). The tuning was designed after seeing the errors, so these numbers are optimistic.
+* **Every Bedrock error is a translation error.** All 12 extracted policies (the original build plus 5 rebuilds of each policy) are faithful to the English policy on every input, and no miss traces to the rules or the solver: every miss has a translation error in its premises or claims. A deliberately broken policy is caught by our check on exactly the 2 expected inputs, while Bedrock's own quality report does not flag it.
 * **Only one INVALID answer is caught by Bedrock and missed by both baselines:** H-L10 (hired May 20, 2024, asked on May 10, 2025; the answer "about a year, so eligible" is wrong), caught by tuned Bedrock in 2 of 3 runs.
 
 ## Reproduce the headline result (offline, about 1 minute)
